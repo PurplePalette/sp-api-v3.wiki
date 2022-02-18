@@ -2,6 +2,7 @@
 - Python 3.8
 - Poetry > 1.11
 - MySQL or MariaDB server
+- S3 server
 
 ## First setup
 - Install packages

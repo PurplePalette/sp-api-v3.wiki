@@ -1,0 +1,87 @@
+## First Setup
+When you start development, after clone this repository.
+
+### Enable Visual Studio Code settings
+
+```bash
+cp .vscode/settings.default.json .vscode/settings.json
+```
+
+### Install dependency
+```bash
+poetry install
+```
+
+### Run database seeding
+```bash
+poetry run task seed
+```
+
+
+## Database update setup
+When you want to create database fields change.
+
+### Add orm model to alembic import (If needed)
+```bash
+(open alembic > env.py)
+from src.database.objects import (
+  AnnounceSave,
+  BackgroundSave...
+) <- Add new object
+```
+
+### Create database migration
+```bash
+alembic revision --autogenerate -m "[message]"
+(Edit generated file at alembic > versions)
+```
+
+### Run database migration
+```bash
+poetry run task migrate
+```
+
+### Run database rollback
+```
+alembic downgrade -1
+```
+
+
+## Before pushing repository setup
+Please do these checks at locally before push.
+
+### Run Lint
+
+```bash
+poetry run pysen run lint
+```
+
+### Run format
+
+```bash
+poetry run pysen run format
+```
+
+### Run test
+```bash
+poetry run pytest
+(or run test from vscode testing tab)
+```
+
+## Package Setup
+When want to add package
+
+### Add package
+```bash
+poetry add [package name]
+```
+
+### Add package only for dev
+```bash
+poetry add [package name] --dev
+```
+
+### Remove package
+```bash
+poetry remove [package name]
+```

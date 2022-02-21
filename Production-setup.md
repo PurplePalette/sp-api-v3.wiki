@@ -6,8 +6,11 @@
 
 ## First setup
 - Install packages
-  - `poetry install`
-- Copy `example.env` to `.env`
+  - `poetry install --no-dev`
+- Create credential value
+  - `poetry run task credential`
+  - It converts google credential as base64 string for use in env
+- Copy `example.env` to `.env` then set variables
   - Change database/ports/volumes to you want
 - Create database schema
   - `poetry run task migrate`
@@ -16,7 +19,7 @@
   - `poetry run task seed`
   - Be careful, you need `task` before seed.
 - Run server
-  - `poetry run serve`
+  - `poetry run start`
 
 
 ## Transfer from [sonolus-uploader-core2](https://github.com/PurplePalette/sonolus-uploader-core2)

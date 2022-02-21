@@ -85,3 +85,16 @@ poetry add [package name] --dev
 ```bash
 poetry remove [package name]
 ```
+
+## Setup required servers with docker-compose
+This compose includes below:
+- MinIO
+- MariaDB
+- Adminer
+- Firebase Emulator
+
+```bash
+copy .env_example .env
+nano .env
+docker-compose up -d
+```

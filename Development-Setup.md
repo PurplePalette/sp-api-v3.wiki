@@ -38,6 +38,11 @@ copy .env_example .env
 nano .env (change this if needed, you won't need if using docker-compose)
 ```
 
+### Run database migrate
+```bash
+poetry run task migrate
+```
+
 ### Run database seeding
 ```bash
 poetry run task seed

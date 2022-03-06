@@ -50,6 +50,10 @@ cd sonolus-fastapi
 npm firebase emulators:start
 ```
 
+### Start develop
+- You can tests from VSCode `tests` panel
+- You can run dev server from VSCode `Run And Debug ` panel
+
 ## Database update setup
 Please refer this, when you want to change database tables.
 

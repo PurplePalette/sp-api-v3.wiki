@@ -1,10 +1,11 @@
 ## Required system
-- Python 3.8
+- Python > 3.8
 - Poetry > 1.11
 - MySQL or MariaDB server
 - S3 server
+- Firebase
 
-## First setup
+## First setup without docker
 - Install packages
   - `poetry install --no-dev`
 - Create credential value
@@ -21,6 +22,13 @@
 - Run server
   - `poetry run start`
 
+## First setup with docker
+- Copy `example.env` to `.env` then set variables
+  - Change database/ports/volumes to you want
+- Run server
+  - `docker-compose up -d'
+- Run migrate/seed
+  - `(TODO: I don't know right way)`
 
 ## Transfer from [sonolus-uploader-core2](https://github.com/PurplePalette/sonolus-uploader-core2)
 If you aren't new to our projects, you can move from old api.

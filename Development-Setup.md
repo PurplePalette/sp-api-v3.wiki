@@ -1,5 +1,5 @@
 ## First Setup
-When you start development, after clone this repository.
+Please refer this, when you start development.
 
 ### Enable Visual Studio Code settings
 
@@ -25,7 +25,7 @@ poetry run task seed
 
 
 ## Database update setup
-When you want to create database fields change.
+Pleas refer this, when you want to change database tables.
 
 ### Add orm model to alembic import (If needed)
 ```bash
@@ -47,7 +47,7 @@ alembic revision --autogenerate -m "[message]"
 poetry run task migrate
 ```
 
-### Run database rollback
+### Run database rollback (if you made something wrong)
 ```
 alembic downgrade -1
 ```
@@ -71,7 +71,7 @@ poetry run pysen run format
 ### Run test
 ```bash
 poetry run pytest
-(or run test from vscode testing tab)
+(or run tests from vscode testing tab)
 ```
 
 ## Package Setup
@@ -87,7 +87,7 @@ poetry add [package name]
 poetry add [package name] --dev
 ```
 
-### Remove package
+### Remove package (if you made something wrong)
 ```bash
 poetry remove [package name]
 ```

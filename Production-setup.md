@@ -25,7 +25,7 @@
 ## First setup with docker
 - Copy `example.env` to `.env` then set variables
   - Change database/ports/volumes to you want
-- Change volume mount of first seeding(optional)
+- Change volume mount of first seeding at `docker-compose.yaml` (optional)
   - Files at `/app/seeds/production` in container or `/seeds/production` in repo are first seeding files.
 - Run server
   - `docker-compose up -d'

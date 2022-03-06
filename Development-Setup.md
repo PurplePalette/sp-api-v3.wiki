@@ -12,6 +12,12 @@ cp .vscode/settings.default.json .vscode/settings.json
 poetry install
 ```
 
+### Input environment values
+```bash
+copy .env_example .env
+nano .env
+```
+
 ### Run database seeding
 ```bash
 poetry run task seed
@@ -94,7 +100,5 @@ This compose includes below:
 - Firebase Emulator
 
 ```bash
-copy .env_example .env
-nano .env
 docker-compose up -d
 ```

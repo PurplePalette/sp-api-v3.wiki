@@ -1,5 +1,25 @@
+## Required system
+- Python > 3.8
+- Poetry > 1.11
+- MySQL or MariaDB server
+- S3 server
+- Firebase emulator server
+  - Node.js
+  - firebase-tools
+
 ## First Setup
 Please refer this, when you start development.
+
+### Setup required servers with docker-compose
+docker-compose.yaml includes below:
+- MinIO
+- MariaDB
+- Adminer
+- Firebase Emulator (FOR USE AT GITHUB CI)
+
+```bash
+docker-compose up -d
+```
 
 ### Enable Visual Studio Code settings
 
@@ -15,7 +35,7 @@ poetry install
 ### Input environment values
 ```bash
 copy .env_example .env
-nano .env
+nano .env (change this if needed, you won't need if using docker-compose)
 ```
 
 ### Run database seeding
@@ -23,9 +43,15 @@ nano .env
 poetry run task seed
 ```
 
+### Run firebase auth emulator (Require this to run test locally)
+```bash
+npm install -D firebase-tools
+cd sonolus-fastapi
+npm firebase emulators:start
+```
 
 ## Database update setup
-Pleas refer this, when you want to change database tables.
+Please refer this, when you want to change database tables.
 
 ### Add orm model to alembic import (If needed)
 ```bash
@@ -53,7 +79,7 @@ alembic downgrade -1
 ```
 
 
-## Before pushing repository setup
+## Before pushing repository
 Please do these checks at locally before push.
 
 ### Run Lint
@@ -90,15 +116,4 @@ poetry add [package name] --dev
 ### Remove package (if you made something wrong)
 ```bash
 poetry remove [package name]
-```
-
-## Setup required servers with docker-compose
-This compose includes below:
-- MinIO
-- MariaDB
-- Adminer
-- Firebase Emulator
-
-```bash
-docker-compose up -d
 ```

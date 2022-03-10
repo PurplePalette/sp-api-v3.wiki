@@ -4,6 +4,7 @@
 - MySQL or MariaDB server
 - S3 server
 - Firebase emulator server
+- SUS Conversion server
 
 ## First Setup
 Please refer this, when you start development.

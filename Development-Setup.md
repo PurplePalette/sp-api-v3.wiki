@@ -4,8 +4,6 @@
 - MySQL or MariaDB server
 - S3 server
 - Firebase emulator server
-  - Node.js
-  - firebase-tools
 
 ## First Setup
 Please refer this, when you start development.
@@ -15,7 +13,7 @@ docker-compose.yaml includes below:
 - MinIO
 - MariaDB
 - Adminer
-- Firebase Emulator (FOR USE AT GITHUB CI)
+- Firebase Emulator
 
 ```bash
 docker-compose up -d
@@ -46,13 +44,6 @@ poetry run task migrate
 ### Run database seeding
 ```bash
 poetry run task seed
-```
-
-### Run firebase auth emulator (Require this to run test locally)
-```bash
-npm install -D firebase-tools
-cd sonolus-fastapi
-npm firebase emulators:start
 ```
 
 ### Start develop

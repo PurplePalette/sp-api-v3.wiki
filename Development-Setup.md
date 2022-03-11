@@ -15,6 +15,7 @@ docker-compose.yaml includes below:
 - MariaDB
 - Adminer
 - Firebase Emulator
+- SUS Conversion server
 
 ```bash
 docker-compose up -d

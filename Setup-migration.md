@@ -37,18 +37,24 @@ Since (maybe) no one used old version server, I write this article only for us, 
   - `alembic upgrade head`
     - DBの環境変数が正しく与えられてなければここでエラーを吐く
 
+### 4. 管理ユーザーを生成
+- 初期アセットの作成者として紐づく管理ユーザーを生成する
+  - `alembic upgrade head`
+    - Firebaseの環境変数が正しく与えられてなければここでエラーを吐く
+
 ### 4. 依存アセットをマイグレーション
 - 前のデータを変換する処理は一度しか使わないはずなのにややこしく不毛なのでscpにしてある
   - `python -m seeder scp`
   - `./old/assets.scp`
-- S3へのアップロードと UploadSaveの保存が行われる
+    - S3とのやり取りが正しくできなければエラーを吐く
 
 ### 5. DBデータをマイグレーション
 - 正しい位置にマウントしたら`/app`内で下記コマンドを実行
   - `python -m seeder transfer`
   - `./old/db`
-- ユーザーモデルを移行
-  - ここではFirebaseユーザーの初期化処理が含まれていない(?)
-- レベルモデルを移行
-  - scpファイルから移行で追加した pjsekai.classic等がある前提で処理される
-- S3へのアップロードと SUSサーバーへのリクエストと UploadSaveの保存が行われる
+    - STEP 1 ユーザーモデルを移行
+      - ここではFirebaseユーザーの初期化処理が含まれていない(?)
+        - 至急含んでほしい
+    - STEP 2 レベルモデルを移行
+      - scpファイルから移行で追加した pjsekai.classic等がある前提で処理される
+    - S3やSUSサーバーとのやり取りが正しくできなければエラーを吐く

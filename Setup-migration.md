@@ -39,7 +39,7 @@ Since (maybe) no one used old version server, I write this article only for us, 
 
 ### 4. 管理ユーザーを生成
 - 初期アセットの作成者として紐づく管理ユーザーを生成する
-  - `alembic upgrade head`
+  - `python -m seeder user`
     - Firebaseの環境変数が正しく与えられてなければここでエラーを吐く
 
 ### 4. 依存アセットをマイグレーション
